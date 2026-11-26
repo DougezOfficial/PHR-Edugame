@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Phishing Hunter – Kyberbezpečnostní trenažér</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- ===== ÚVODNÍ OBRAZOVKA / HLAVNÍ MENU ===== -->
+    <section id="screen-menu" class="screen">
+      <header class="hero">
+        <div class="badge">Kyberbezpečnostní simulátor</div>
+        <h1>Phishing Hunter</h1>
+        <p class="subtitle">Dokážeš rozpoznat zákeřné podvody od legitimních e-mailů a SMS zpráv? Otestuj si svoje postřehové schopnosti a nenech se napálit útočníky.</p>
+      </header>
+
+      <div class="menu-card">
+        <h2>Vyber si herní mód</h2>
+        <p class="desc">Každá hra se skládá z 20 náhodně vybraných reálných scénářů.</p>
+        
+        <div class="mode-selector">
+          <button class="mode-btn active" data-mode="mix">
+            <span class="mode-icon">🔀</span>
+            <div class="mode-info">
+              <strong>Kombinovaný mix</strong>
+              <small>E-maily i SMS namíchané dohromady (Doporučeno)</small>
+            </div>
+          </button>
+          
+          <button class="mode-btn" data-mode="email">
+            <span class="mode-icon">✉️</span>
+            <div class="mode-info">
+              <strong>Pouze E-maily</strong>
+              <small>Testování podvodných e-mailů a spamu v rozhraní Outlooku</small>
+            </div>
+          </button>
+
+          <button class="mode-btn" data-mode="sms">
+            <span class="mode-icon">💬</span>
+            <div class="mode-info">
+              <strong>Pouze SMS zprávy</strong>
+              <small>Testování smishingu na simulovaném smartphone displeji</small>
+            </div>
+          </button>
+        </div>
+
+        <div class="rules-box">
+          <h3>Pravidla hry:</h3>
+          <ul>
+            <li>⏱️ Na posouzení každé zprávy máš limit <strong>20 sekund</strong>.</li>
+            <li>🏆 Za správnou odpověď získáváš <strong>100 bodů</strong> + časový bonus.</li>
+            <li>🔥 Násobič skóre (až ×2.0) roste s každou správnou odpovědí v řadě.</li>
+            <li>💡 Po každém rozhodnutí uvidíš detailní rozbor a bezpečnostní tip.</li>
+            <li>⌨️ Klávesové zkratky: <strong>← Legitimní</strong> | <strong>→ Podvod</strong> | <strong>Enter Další</strong></li>
+          </ul>
+        </div>
+
+        <button id="btn-start" class="btn btn-primary btn-hero">Spustit lov na phishing</button>
+        
+        <div id="best-score-badge" class="best-score-badge hidden">
+          🏆 Nejlepší dosavadní skóre: <span id="best-score-val">0</span> bodů (<span id="best-pct-val">0</span>%)
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== HERNÍ OBRAZOVKA ===== -->
+    <section id="screen-game" class="screen hidden">
+      <!-- HUD / Ukazatele -->
+      <div class="hud-bar">
+        <div class="hud-item">
+          <span class="hud-label">Pokrok</span>
+          <span id="hud-progress-text" class="hud-value">Zpráva 1 z 20</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Skóre</span>
+          <span id="hud-score" class="hud-value">0</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">Série</span>
+          <span id="hud-streak" class="hud-value highlight">×1.0</span>
+        </div>
+      </div>
+
+      <!-- Lišta pokroku hry -->
+      <div class="progress-track" aria-label="Postup hrou">
+        <div id="game-progress-fill" class="progress-fill"></div>
+      </div>
+
+      <!-- Časovač -->
+      <div class="timer-container">
+        <div class="timer-header">
+          <span>Zbývající čas</span>
+          <span id="timer-sec">20.0 s</span>
+        </div>
+        <div class="timer-track" aria-label="Zbývající čas">
+          <div id="timer-fill" class="timer-fill"></div>
+        </div>
+      </div>
+
+      <!-- DYNAMICKÁ OBLAST PRO MOCKUP (Outlook vs Smartphone) -->
+      <main id="mockup-viewport" class="mockup-viewport"></main>
+
+      <!-- OVLÁDACÍ TLAČÍTKA -->
+      <div id="action-controls" class="action-controls">
+        <button id="btn-legit" class="btn btn-safe">
+          <span class="btn-icon">✅</span> Legitimní zpráva
+        </button>
+        <button id="btn-phish" class="btn btn-danger">
+          <span class="btn-icon">🚨</span> Označit jako podvod
+        </button>
+      </div>
+
+      <div class="keyboard-hint">
+        Klávesy: <kbd>←</kbd> Legitimní &nbsp;|&nbsp; <kbd>→</kbd> Podvod
+      </div>
+
+      <!-- FEEDBACK KARTA (Vysvětlení po odpovědi) -->
+      <div id="feedback-card" class="feedback-card hidden" role="status" aria-live="polite">
+        <div id="feedback-status" class="feedback-status"></div>
+        <h3 id="feedback-title"></h3>
+        <p id="feedback-text" class="feedback-text"></p>
+        <div id="feedback-points" class="feedback-points"></div>
+        <button id="btn-next" class="btn btn-primary">Další zpráva <kbd>Enter ↵</kbd></button>
+      </div>
+    </section>
+
+    <!-- ===== ZÁVĚREČNÉ VYHODNOCENÍ ===== -->
+    <section id="screen-result" class="screen hidden">
+      <div class="result-card">
+        <h1>Vyhodnocení hry</h1>
+        
+        <div class="result-header">
+          <div class="pie-score">
+            <span id="res-accuracy" class="accuracy-num">0%</span>
+            <span class="accuracy-sub">Úspěšnost</span>
+          </div>
+          <div class="result-summary">
+            <h2 id="res-level-title">Vyhodnocování...</h2>
+            <p id="res-level-desc" class="muted"></p>
+            <div id="res-score-total" class="res-score-total">Celkové skóre: <strong>0 bodů</strong></div>
+          </div>
+        </div>
+
+        <!-- STATISTICKÉ METRIKY -->
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-icon">✅</span>
+            <span id="stat-correct" class="stat-num">0 / 20</span>
+            <span class="stat-lbl">Správné odpovědi</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-icon">❌</span>
+            <span id="stat-wrong" class="stat-num">0</span>
+            <span class="stat-lbl">Chybné odpovědi</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-icon">⚠️</span>
+            <span id="stat-missed" class="stat-num">0</span>
+            <span class="stat-lbl">Přehlédnuté podvody (Nebezpečí)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-icon">🛡️</span>
+            <span id="stat-false-alarm" class="stat-num">0</span>
+            <span class="stat-lbl">Plané poplachy</span>
+          </div>
+        </div>
+
+        <!-- ROZPAD PODLE TYPU -->
+        <div class="breakdown-section">
+          <h3>Výkon podle typu komunikace</h3>
+          <div class="breakdown-bars">
+            <div class="breakdown-item">
+              <div class="breakdown-label">
+                <span>✉️ E-maily</span>
+                <span id="email-acc-text">0%</span>
+              </div>
+              <div class="bar-track"><div id="email-bar-fill" class="bar-fill"></div></div>
+            </div>
+            <div class="breakdown-item">
+              <div class="breakdown-label">
+                <span>💬 SMS zprávy (Smishing)</span>
+                <span id="sms-acc-text">0%</span>
+              </div>
+              <div class="bar-track"><div id="sms-bar-fill" class="bar-fill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DOPORUČENÍ A BEZPEČNOSTNÍ RADY -->
+        <div class="recommendations-section">
+          <h3>Personalizovaná doporučení pro zlepšení</h3>
+          <div id="recommendations-list" class="reco-list"></div>
+        </div>
+
+        <button id="btn-restart" class="btn btn-primary btn-hero">Zkusit znovu / Hlavní menu</button>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
