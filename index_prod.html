@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>[PHISHING_HUNTER_V2.0] - TERMINAL_SECURITY_SIMULATOR</title>
+  <link rel="stylesheet" href="style_prod.css">
+  <script src="script_prod.js" defer></script>
+</head>
+<body>
+
+  <!-- MATRIX BACKGROUND CANVAS -->
+  <canvas id="matrix-canvas"></canvas>
+
+  <!-- TERMINAL HEADER -->
+  <header class="term-header">
+    <div class="header-container">
+      <div class="header-brand">
+        <span class="term-prompt">ROOT@SECURITY-VDF:~#</span>
+        <span class="term-title">PHISHING_HUNTER_V2.0</span>
+      </div>
+      <div class="header-status">[SYSTEM_ONLINE]</div>
+    </div>
+  </header>
+
+  <!-- MAIN TERMINAL APP CONTAINER -->
+  <div class="app-container">
+
+    <!-- ===== 1. SCREEN: MAIN MENU ===== -->
+    <section id="screen-menu" class="term-card">
+      <div class="term-card-header">
+        <h1>[SYSTEM_INIT] PHISHING_HUNTER // TRENAŽÉR KYBERNETICKÉ BEZPEČNOSTI</h1>
+        <p class="subtitle">&gt; Inicializace modulu pro detekci podvodných e-mailů a SMS zpráv.</p>
+      </div>
+
+      <div class="term-card-body">
+        <div class="mode-section">
+          <h2>[1. VYBERTE_REŽIM_SIMULACE]</h2>
+          <div class="mode-grid">
+            <button class="mode-card active" data-mode="mix">
+              <div class="mode-tag">[DOPORUČENO]</div>
+              <h3>01 // KOMBINANČNÍ_MIX</h3>
+              <p>Střídavý náhodný test e-mailů i SMS zpráv z databáze 60 scénářů.</p>
+            </button>
+
+            <button class="mode-card" data-mode="email">
+              <div class="mode-tag">[EML_ONLY]</div>
+              <h3>02 // OUTLOOK_EMAILY</h3>
+              <p>Simulace poštovního klienta MS Outlook (testování e-mailového phishingu).</p>
+            </button>
+
+            <button class="mode-card" data-mode="sms">
+              <div class="mode-tag">[SMS_ONLY]</div>
+              <h3>03 // SMARTPHONE_SMS</h3>
+              <p>Simulace mobilní konverzace (testování smishingu).</p>
+            </button>
+          </div>
+        </div>
+
+        <div class="rules-box">
+          <h2>[2. OPERAČNÍ_INSTRUKCE]</h2>
+          <ul class="rules-list">
+            <li>[TIMER] Na analýzu každé zprávy máte přesně 20 sekund.</li>
+            <li>[SCORE] Správné určení = 100 bodů + časový bonus.</li>
+            <li>[STREAK] Nepřerušená série správných odpovědí zvyšuje násobič bodů až na ×2.0.</li>
+            <li>[ANALYSIS] Po každém rozhodnutí získáte okamžitou analýzu zranitelnosti.</li>
+          </ul>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-start" class="term-btn term-btn-primary">[ SPUSTIT_SIMULACI ]</button>
+        </div>
+
+        <div id="best-score-badge" class="best-score-badge hidden">
+          &gt; Nejvyšší dosažené skóre: <strong id="best-score-val">0</strong> bodů (<span id="best-pct-val">0</span>% úspěšnost)
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2. SCREEN: GAMEPLAY ===== -->
+    <section id="screen-game" class="term-card hidden">
+      <!-- HUD STATUS BAR -->
+      <div class="game-hud">
+        <div class="hud-item">
+          <span class="hud-label">PROKROK:</span>
+          <span id="hud-progress-text" class="hud-val">[ZPRÁVA 01/20]</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">SKÓRE:</span>
+          <span id="hud-score" class="hud-val">0000</span>
+        </div>
+        <div class="hud-item">
+          <span class="hud-label">NÁSOBIČ:</span>
+          <span id="hud-streak" class="hud-val highlight">×1.0</span>
+        </div>
+        <button id="btn-quit" class="term-btn term-btn-quit">[ NÁVRAT DO MENU ]</button>
+      </div>
+
+      <!-- TIMER BAR -->
+      <div class="timer-section">
+        <div class="timer-labels">
+          <span>ČASOVÝ_LIMIT:</span>
+          <strong id="timer-sec">20.0 s</strong>
+        </div>
+        <div class="timer-track">
+          <div id="timer-fill" class="timer-fill"></div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC UI VIEWPORT (OUTLOOK / SMARTPHONE) -->
+      <div id="mockup-viewport" class="mockup-viewport"></div>
+
+      <!-- CONTROL BUTTONS -->
+      <div id="action-controls" class="action-controls">
+        <button id="btn-legit" class="term-btn term-btn-safe">
+          [ BEZPEČNÁ / LEGITIMNÍ ZPRÁVA ]
+        </button>
+        <button id="btn-phish" class="term-btn term-btn-danger">
+          [ OZNAČIT JAKO PODVOD / PHISHING ]
+        </button>
+      </div>
+
+      <!-- FEEDBACK PANEL -->
+      <div id="feedback-card" class="feedback-card hidden">
+        <div id="feedback-badge" class="feedback-badge"></div>
+        <h3 id="feedback-title"></h3>
+        <p id="feedback-explanation" class="feedback-explanation"></p>
+        <div id="feedback-points" class="feedback-points"></div>
+        <button id="btn-next" class="term-btn term-btn-primary">[ POKRAČOVAT NA DALŠÍ ZPRÁVU &gt;&gt; ]</button>
+      </div>
+    </section>
+
+    <!-- ===== 3. SCREEN: RESULTS ===== -->
+    <section id="screen-result" class="term-card hidden">
+      <div class="term-card-header">
+        <h1>[PROTOKOL_VYHODNOCENÍ] ANALÝZA KYBERNETICKÉ ODOLNOSTI</h1>
+        <p class="subtitle">&gt; Souhrnný zprávový protokol o výsledku simulace.</p>
+      </div>
+
+      <div class="term-card-body">
+        <div class="result-summary">
+          <div class="accuracy-box">
+            <div id="res-accuracy" class="accuracy-val">0%</div>
+            <div class="accuracy-label">ÚSPĚŠNOST DETEKCE</div>
+          </div>
+          <div class="level-info">
+            <h2 id="res-level-title">VYHODNOCOVÁNÍ...</h2>
+            <p id="res-level-desc"></p>
+            <div id="res-score-total" class="total-score-box">Celkové skóre: <strong>0 bodů</strong></div>
+          </div>
+        </div>
+
+        <div class="table-section">
+          <h3>[DETAILNÍ_METRIKY]</h3>
+          <table class="term-table">
+            <thead>
+              <tr>
+                <th>METRIKA</th>
+                <th>HODNOTA</th>
+                <th>POPIS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Správná rozhodnutí</td>
+                <td><span id="stat-correct">0 / 20</span></td>
+                <td>Úspěšně identifikované zprávy</td>
+              </tr>
+              <tr>
+                <td>Chybná rozhodnutí</td>
+                <td><span id="stat-wrong">0</span></td>
+                <td>Nesprávné označení nebo vypršení času</td>
+              </tr>
+              <tr>
+                <td>Přehlédnuté podvody</td>
+                <td><span id="stat-missed">0</span></td>
+                <td>Podvod označen jako bezpečná zpráva (RIZIKO)</td>
+              </tr>
+              <tr>
+                <td>Plané poplachy</td>
+                <td><span id="stat-false-alarm">0</span></td>
+                <td>Legitimní zpráva označena jako podvod</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="breakdown-section">
+          <h3>[POROVNÁNÍ_TYPŮ_KOMUNIKACE]</h3>
+          <div class="breakdown-bars">
+            <div class="bar-group">
+              <div class="bar-header">
+                <span>E-MAIL PHISHING (MS Outlook UI)</span>
+                <strong id="email-acc-text">0%</strong>
+              </div>
+              <div class="bar-track"><div id="email-bar-fill" class="bar-fill"></div></div>
+            </div>
+            <div class="bar-group">
+              <div class="bar-header">
+                <span>SMS SMISHING (Smartphone UI)</span>
+                <strong id="sms-acc-text">0%</strong>
+              </div>
+              <div class="bar-track"><div id="sms-bar-fill" class="bar-fill"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reco-section">
+          <h3>[DOPORUČENÍ_BEZPEČNOSTNÍHO_AUDITU]</h3>
+          <div id="recommendations-list" class="reco-container"></div>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-restart" class="term-btn term-btn-primary">[ NAVRÁT DO HLAVNÍHO MENU ]</button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="term-footer">
+    <div class="footer-container">
+      <span class="footer-text">PHISHING_HUNTER v2.0 // TERMINAL_SECURITY_ENGINE // DATA: messages.json (60 items)</span>
+    </div>
+  </footer>
+
+</body>
+</html>

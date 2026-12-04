@@ -1,0 +1,542 @@
+[
+  {
+    "id": 1,
+    "type": "email",
+    "sender": "Finanční úřad ČR <infoportal@financniurad-vraceni.cz>",
+    "subject": "Schválená vratka daně z příjmu",
+    "text": "Vážený poplatníku,\n\nna základě ročního zúčtování daní Vám byla schválena vratka daně ve výši 4 850 Kč.\n\nPro vyplacení částky přímo na Vaši platební kartu vyplňte formulář do 48 hodin:\nhttps://financniurad-vraceni.cz/vratka\n\nS pozdravem,\nFinanční správa ČR",
+    "isPhishing": true,
+    "explanation": "Podvod (phishing). Finanční úřad nikdy nevyplácí přeplatky daní na platební kartu a nepoužívá doménu financniurad-vraceni.cz. Úřední komunikace probíhá přes bankovní účet zadaný v přiznání nebo portál mojedane.cz."
+  },
+  {
+    "id": 2,
+    "type": "email",
+    "sender": "Správce IT VDF <support@skolavdf-it.com>",
+    "subject": "DŮLEŽITÉ: Vypršení platnosti hesla k účtu Office 365",
+    "text": "Ahoj,\n\nplatnost tvého hesla ke školnímu účtu vyprší dnes ve 23:59. Pokud neprovedeš obnovu, tvůj účet bude zablokován.\n\nObnov své heslo kliknutím na tento odkaz:\nhttps://skolavdf-it.com/reset-password\n\nIT Správa",
+    "isPhishing": true,
+    "explanation": "Podvod (phishing). Doména skolavdf-it.com je podvržená. Oficiální školní IT správa nikdy neposílá výzvy k resetu hesla z externí domény .com a nestraší okamžitou blokací."
+  },
+  {
+    "id": 3,
+    "type": "email",
+    "sender": "Účetní oddělení <faktury@stavebniny-vdf.cz>",
+    "subject": "Faktura č. 2026/0412 - Úhrada materiálu",
+    "text": "Dobrý den,\n\nv příloze Vám zasíláme fakturu za odebraný stavební materiál dle dohody. Prosíme o úhradu na náš bankovní účet do 14 dnů.\n\nPříloha: Faktura_2026_0412.pdf.exe\n\nS pozdravem,\nJana Nováková",
+    "isPhishing": true,
+    "explanation": "Podvod (malware). Příloha obsahuje nebezpečnou dvojitou příponu .pdf.exe. Jde o spustitelný soubor (program), který nainstaluje do počítače škodlivý kód."
+  },
+  {
+    "id": 4,
+    "type": "email",
+    "sender": "Česká spořitelna <servis@csas-bezpecnost.info>",
+    "subject": "Naléhavé: Aktualizace bezpečnostního klíče George",
+    "text": "Vážený kliente,\n\nz důvodu přechodu na nový bezpečnostní standard je nutné aktualizovat Vaše internetové bankovnictví George. Pokud aktualizaci neprovedete do 24 hodin, Váš účet bude omezen.\n\nAktualizovat nyní: https://csas-bezpecnost.info/george\n\nVaše Česká spořitelna",
+    "isPhishing": true,
+    "explanation": "Podvod (phishing). Česká spořitelna používá výhradně oficiální doménu csas.cz. Odkaz vede na podvrženou doménu .info vytvořenou pro únik přihlašovacích údajů."
+  },
+  {
+    "id": 5,
+    "type": "email",
+    "sender": "Netflix Support <account@netflix-update-billing.com>",
+    "subject": "Pozastavení předplatného: Chyba při platbě kartou",
+    "text": "Dobrý den,\n\nnepodařilo se nám obnovit Vaše měsíční předplatné Netflix. Pokud neaktualizujete své platební údaje do 24 hodin, Váš účet bude zrušen.\n\nAktualizovat kartu: https://netflix-update-billing.com/pay\n\nTým Netflix",
+    "isPhishing": true,
+    "explanation": "Podvod (phishing). Netflix neposílá výzvy k platbě z domény netflix-update-billing.com (oficiální je netflix.com). Cílem je získat údaje o platební kartě."
+  },
+  {
+    "id": 6,
+    "type": "email",
+    "sender": "Microsoft 365 Admin <no-reply@m365-storage-quota.com>",
+    "subject": "Vaše e-mailové úložiště je z 99 % zaplněno",
+    "text": "Upozornění:\n\nVaše poštovní schránka dosáhla limitu kapacity. Příchozí e-maily budou zamítnuty.\n\nKlikněte zde pro bezplatný upgrade kapacity o 10 GB:\nhttps://m365-storage-quota.com/increase-space\n\nMicrosoft System Administrator",
+    "isPhishing": true,
+    "explanation": "Podvod (phishing). Systémové notifikace Microsoftu nechodí z neznámé domény m365-storage-quota.com. Jedná se o trik k získání přihlašovacího hesla."
+  },
+  {
+    "id": 7,
+    "type": "email",
+    "sender": "Komerční banka <bezpecnost@kb-portal-prihlaseni.cz>",
+    "subject": "Bezpečnostní varování: Zablokovaný účet",
+    "text": "Vážený zákazníku,\n\nzaznamenali jsme podezřelou aktivitu ve Vašem účtu MojeBanka. Z bezpečnostních důvodů jsme účet dočasně pozastavili.\n\nPro odblokování potvrďte svou identitu:\nhttps://kb-portal-prihlaseni.cz/verify\n\nKomerční banka a.s.",
+    "isPhishing": true,
+    "explanation": "Podvod (phishing). Doména kb-portal-prihlaseni.cz je podvržená. KB komunikuje výhradně přes kb.cz nebo přímou notifikací v mobilní aplikaci KB Klič."
+  },
+  {
+    "id": 8,
+    "type": "email",
+    "sender": "Česká pošta <info@posta-adresy.online>",
+    "subject": "Zásilku nelze doručit - Nesprávná adresa",
+    "text": "Vážený zákazníku,\n\nVaše zásilka č. CP89104829 nemohla být doručena z důvodu chybějícího čísla domu.\n\nAktualizujte adresu a uhraďte storno poplatek 12 Kč:\nhttps://posta-adresy.online/doplatek\n\nČeská pošta s.p.",
+    "isPhishing": true,
+    "explanation": "Podvod (phishing). Česká pošta nepoužívá doménu posta-adresy.online (oficiální je ceskaposta.cz) a nepožaduje úhrady poplatků přes neznámé odkaze."
+  },
+  {
+    "id": 9,
+    "type": "email",
+    "sender": "DHL Express <dhl-customs@dhl-precleni.cc>",
+    "subject": "Zadržení zásilky: Celní poplatek neuhrazen",
+    "text": "Dobrý den,\n\nVaše mezinárodní zásilka č. DHL-992018 je zadržena na celnici. Pro uvolnění zásilky zaplaťte celní poplatek 45 Kč do 24 hodin.\n\nZaplatit online: https://dhl-precleni.cc/pay\n\nDHL Express Czech Republic",
+    "isPhishing": true,
+    "explanation": "Podvod (phishing). Podvržená zahraniční doména .cc. Oficiální rozhraní DHL pro celní řízení funguje na doméně dhl.cz."
+  },
+  {
+    "id": 10,
+    "type": "email",
+    "sender": "Google Security <alert@account-security-google.net>",
+    "subject": "Kritické bezpečnostní riziko u vašeho účtu",
+    "text": "Detekovali jsme napadení vašeho účtu ze zařízení v Rusku.\n\nPokud jste to nebyli vy, musíte okamžitě změnit svoje heslo a stáhnout bezpečnostní certifikát:\nhttps://account-security-google.net/sec-fix\n\nGoogle Safety Team",
+    "isPhishing": true,
+    "explanation": "Podvod (phishing). Google odesílá bezpečnostní zprávy z domény google.com nebo accounts.google.com, nikoliv z nákupu domén .net."
+  },
+  {
+    "id": 11,
+    "type": "email",
+    "sender": "Apple Support <id-service@appleid-servis.cz>",
+    "subject": "Váš účet Apple ID byl uzamčen",
+    "text": "Dobrý den,\n\nz důvodu vícenásobného zadání špatného hesla byl váš účet Apple ID dočasně deaktivován.\n\nPro obnovení přístupu ověřte osobní údaje:\nhttps://appleid-servis.cz/recovery\n\nApple Podpora",
+    "isPhishing": true,
+    "explanation": "Podvod (phishing). Společnost Apple nepoužívá českou doménu appleid-servis.cz. Oficiální správa Apple ID probíhá na appleid.apple.com."
+  },
+  {
+    "id": 12,
+    "type": "email",
+    "sender": "Air Bank Podpora <info@airbank-klic-obnova.com>",
+    "subject": "Vypršení platnosti mobilního klíče Air Bank",
+    "text": "Vážený kliente,\n\nplatnost aplikace Air Bank na vašem telefonu vyprší za 2 dny. Pro zachování přístupu k účtu obnovte bezpečnostní certifikát.\n\nObnovit nyní: https://airbank-klic-obnova.com/renew\n\nVaše Air Bank",
+    "isPhishing": true,
+    "explanation": "Podvod (phishing). Air Bank využívá výhradně doménu airbank.cz. Neposílá výzvy k obnově klíče přes webové odkazy."
+  },
+  {
+    "id": 13,
+    "type": "email",
+    "sender": "Alza Soutěže <souteze@alza-vyhra-poukaz.site>",
+    "subject": "Blahopřejeme! Vyhráli jste dárkový poukaz na 10 000 Kč",
+    "text": "Vážený zákazníku,\n\nbyli jste vybráni v náhodném losování nakupujících na Alza.cz! Získejte dárkový poukaz v hodnotě 10 000 Kč.\n\nPro vyzvednutí poukazu zaplaťte poštovné 20 Kč:\nhttps://alza-vyhra-poukaz.site/claim\n\nAlza.cz",
+    "isPhishing": true,
+    "explanation": "Podvod (phishing). Falešná soutěž na pochybné doméně .site vytvořená pro krádež bankovních karet pod záminkou malého poplatku."
+  },
+  {
+    "id": 14,
+    "type": "email",
+    "sender": "Mzdové oddělení <mzdy@firma-vdf.cz>",
+    "subject": "Přehled prémií a ročního vyúčtování",
+    "text": "Dobrý den,\n\nv příloze zasílám přehled ročních prémií a vyúčtování. Pro zobrazení souboru povolte makra v dokumentu.\n\nPříloha: Vyuctovani_premii_2025.docm\n\nS pozdravem,\nMzdové oddělení",
+    "isPhishing": true,
+    "explanation": "Podvod (macro malware). Přípona .docm označuje Word document s makry. Výzvy k 'povolení maker' po otevření souboru spouští škodlivý kód."
+  },
+  {
+    "id": 15,
+    "type": "email",
+    "sender": "WEDOS Fakturace <fakturace@wedos-fakturace.top>",
+    "subject": "Upozornění: Expirace domény a webhostingu za 24 hodin",
+    "text": "Upozornění:\n\nPlatnost vašich webových služeb končí zítra. Pokud neuhradíte fakturu, vaše doména bude uvolněna k prodeji.\n\nUhradit fakturu kartu: https://wedos-fakturace.top/pay\n\nWEDOS Internet a.s.",
+    "isPhishing": true,
+    "explanation": "Podvod (phishing). Společnost WEDOS používá doménu wedos.cz nebo wedos.com, nikkoliv pochybnou koncovku .top."
+  },
+  {
+    "id": 16,
+    "type": "email",
+    "sender": "Zásilkovna <info@zasilkovna.cz>",
+    "subject": "Potvrzení o doručení zásilky Z79104820",
+    "text": "Dobrý den,\n\nVaše zásilka číslo Z79104820 byla úspěšně doručena na výdejní místo Samoobsluhy Varnsdorf.\n\nFakturu a detailní přehled naleznete ve své mobilní aplikaci Zásilkovna nebo na webu zasilkovna.cz.\n\nDěkujeme, že využíváte naše služby.",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva. Odesílatel používá oficiální doménu zasilkovna.cz, e-mail nevyžaduje zadání citlivých údajů ani neobvyklé poplatky."
+  },
+  {
+    "id": 17,
+    "type": "email",
+    "sender": "Google Security <no-reply@accounts.google.com>",
+    "subject": "Bezpečnostní upozornění: Nové přihlášení z neznámého zařízení",
+    "text": "Dobrý den,\n\nzaznamenali jsme přihlášení k vašemu účtu Google ze zařízení Windows PC v lokalitě Liberec.\n\nPokud jste to byli vy, nemusíte nic dělat. Pokud jste přihlášení neprováděli, zkontrolujte aktivitu ve svém účtu na adrese myaccount.google.com.",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva. Odesílatel accounts.google.com je oficiální systémová adresa Google. Zpráva radí ruční kontrolu účtu bez podezřelých odkazů."
+  },
+  {
+    "id": 18,
+    "type": "email",
+    "sender": "VOŠ a SOŠ Varnsdorf <info@skolavdf.cz>",
+    "subject": "Organizace výuky a harmonogram zkouškového období",
+    "text": "Vážení studenti, rodiče a pedagogové,\n\nv příloze a na školním webu skolavdf.cz naleznete aktualizovaný harmonogram nadcházejícího zkouškového období a informace k provozu školy.\n\nS pozdravem,\nVedení VOŠ a SOŠ Varnsdorf",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva. Odesílatelská adresa info@skolavdf.cz přesně odpovídá oficiální doméně školy skolavdf.cz, neobsahuje nátlak ani nebezpečné výzvy."
+  },
+  {
+    "id": 19,
+    "type": "email",
+    "sender": "Alza.cz <potvrzeni@alza.cz>",
+    "subject": "Potvrzení přijetí objednávky č. 41092834",
+    "text": "Dobrý den,\n\nděkujeme za Váš nákup na Alza.cz. Vaši objednávku č. 41092834 jsme přijali a zpracováváme ji. Detail stavu objednávky můžete kdykoliv sledovat ve svém zákaznickém účtu na alza.cz.\n\nAlza.cz a.s.",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva. Pochází z ověřené domény alza.cz, obsahuje správné údaje o standardním nákupním procesu a nepožaduje přihlašovací údaje."
+  },
+  {
+    "id": 20,
+    "type": "email",
+    "sender": "Knihovna Varnsdorf <info@knihovna-vdf.cz>",
+    "subject": "Upozornění na blížící se konec výpůjční lhůty",
+    "text": "Dobrý den,\n\ndovolujeme si Vás upozornit, že za 3 dny končí výpůjční lhůta pro 2 vypůjčené knihy. Výpůjčky si můžete prodloužit po přihlášení do čtenářského konta na knihovna-vdf.cz.\n\nMěstská knihovna Varnsdorf",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva. Pravidelná notifikace z oficiální domény městské knihovny neobsahuje žádný tlak ani podezřelé externí odkazy."
+  },
+  {
+    "id": 21,
+    "type": "email",
+    "sender": "GitHub <noreply@github.com>",
+    "subject": "[GitHub] Security alert: Password changed successfully",
+    "text": "Hi,\n\nWe noticed that your GitHub account password was recently changed.\n\nIf you performed this change, no further action is required. If you did not make this change, please visit github.com/settings/security immediately to secure your account.\n\nThanks,\nThe GitHub Team",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva. Pochází z oficiální domény github.com a informuje o bezpečnostní události bez požadování citlivých údajů."
+  },
+  {
+    "id": 22,
+    "type": "email",
+    "sender": "Steam Support <noreply@steampowered.com>",
+    "subject": "Potvrzení o nákupu ve službě Steam",
+    "text": "Dobrý den,\n\nděkujeme za váš nákup. Na váš účet byla přidána zakoupená hra. Detail transakce můžete zkontrolovat v historii nákupů na steampowered.com.\n\nCelková částka: 14,99 EUR\nDatum: 12. března 2026\n\nTým Steam",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva. Odesláno z oficiální domény steampowered.com. Neobsahuje žádné podezřelé odkazy ani platbu mimo systém."
+  },
+  {
+    "id": 23,
+    "type": "email",
+    "sender": "Spotify <no-reply@spotify.com>",
+    "subject": "Váš doklad o zaplacení služby Spotify Premium",
+    "text": "Dobrý den,\n\nděkujeme, že využíváte Spotify Premium. Vaše měsíční předplatné ve výši 169 Kč bylo úspěšně strženo z vaší platební karty.\n\nSprávu předplatného naleznete na spotify.com/account.\n\nS pozdravem,\nSpotify",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva. Odesláno z oficiální domény spotify.com. Pouze potvrzuje platbu bez vyžadování opětovného zadání údajů."
+  },
+  {
+    "id": 24,
+    "type": "email",
+    "sender": "DATART <info@datart.cz>",
+    "subject": "Vaše objednávka č. 8819204 je připravena k vyzvednutí",
+    "text": "Dobrý den,\n\nzboží z vaší objednávky je připraveno k odběru na prodejně DATART Liberec - Nisa.\n\nKód pro vyzvednutí: 49102\nPlatnost rezervace: 5 dní.\n\nTým DATART",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva. Informativní e-mail z domény datart.cz obsahující pouze kód k odběru bez výzev k platbě kartou."
+  },
+  {
+    "id": 25,
+    "type": "email",
+    "sender": "ČEZ Prodej <info@cez.cz>",
+    "subject": "Elektronické vyúčtování elektřiny za období 2025/2026",
+    "text": "Vážený zákazníku,\n\nv příloze Vám zasíláme roční vyúčtování spotřeby elektřiny. Případný přeplatek Vám bude poukázán na Váš bankovní účet.\n\nDetail naleznete v portálu MŮJ ČEZ na cez.cz.\n\nČEZ Prodej, a.s.",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva. Pochází z oficiální domény cez.cz a odkazuje na oficiální klientský portál bez nátlaku."
+  },
+  {
+    "id": 26,
+    "type": "email",
+    "sender": "Rohlik.cz <info@rohlik.cz>",
+    "subject": "Utenčíme nákup: Řidič je na cestě k vám",
+    "text": "Dobrý den,\n\nnáš Kurýr Vám doručí nákup v rozmezí 14:15 - 14:35. Sledovat polohu auta můžete ve své aplikaci nebo na rohlik.cz.\n\nDěkujeme za nákup!",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva. Běžná zákaznická notifikace z ověřené domény rohlik.cz."
+  },
+  {
+    "id": 27,
+    "type": "email",
+    "sender": "Mapy.cz <info@mapy.cz>",
+    "subject": "Nové tipy na výlet ve vašem okolí",
+    "text": "Dobrý den,\n\npřipravili jsme pro vás výběr nejkrásnějších turistických tras v Lužických horách. Prohlédněte si plány výletů na mapy.cz.\n\nTým Mapy.cz",
+    "isPhishing": false,
+    "explanation": "Legitimní informativní e-mail z domény mapy.cz neobsahující žádné žádosti o hesla či platby."
+  },
+  {
+    "id": 28,
+    "type": "email",
+    "sender": "Duolingo <no-reply@duolingo.com>",
+    "subject": "Udržuj svou sérii! Týdenní přehled učení",
+    "text": "Ahoj,\n\ntento týden jsi procvičoval 5 dní v řadě! Pokračuj v lekcích angličtiny na duolingo.com a neztrácej tempo.\n\nDuolingo",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva. Standardní výuková notifikace z duolingo.com."
+  },
+  {
+    "id": 29,
+    "type": "email",
+    "sender": "CZ.NIC <podpora@nic.cz>",
+    "subject": "Upozornění na expiraci domény za 30 dní",
+    "text": "Vážený držiteli domény,\n\nudržovací poplatek pro vaši doménu vyprší za 30 dní. Prodloužení můžete provést u svého určeného registrátora.\n\nVíce informací na nic.cz.\n\nCZ.NIC, z.s.p.o.",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva od správce české národní domény CZ.NIC z domény nic.cz."
+  },
+  {
+    "id": 30,
+    "type": "email",
+    "sender": "ČSSZ <no-reply@cssz.cz>",
+    "subject": "Informace o zpracování přehledu o příjmech a výdajích",
+    "text": "Vážený subjekte,\n\nVáš přehled o příjmech a výdajích OSVČ za rok 2025 byl úspěšně přijat a zpracován.\n\nPotvrzení naleznete v ePortálu ČSSZ na cssz.cz.\n\nČeská správa sociálního zabezpečení",
+    "isPhishing": false,
+    "explanation": "Legitimní úřední zpráva zaslaná z domény cssz.cz."
+  },
+  {
+    "id": 31,
+    "type": "sms",
+    "sender": "+420 773 912 048",
+    "subject": null,
+    "text": "Ceska posta: Vasi zasilku nelze dorucit z duvodu chybejiciho cisla domu. Doplatte poplatek 14 Kc a aktualizujte adresu: https://posta-doplatek.cc/cz",
+    "isPhishing": true,
+    "explanation": "Podvod (smishing). Česká pošta neposílá SMS z běžných mobilních čísel a nepoužívá doménu .cc. Odkaz slouží k úniku údajů z platební karty."
+  },
+  {
+    "id": 32,
+    "type": "sms",
+    "sender": "+420 608 441 209",
+    "subject": null,
+    "text": "Ahoj mami, rozbil se mi telefon a mam nove cislo. Prosim posli mi hned 9 500 Kc na ucet 210938401/0800, musim zaplatit najem a specha to! Diky",
+    "isPhishing": true,
+    "explanation": "Podvod (smishing - 'Ahoj mami/tati'). Útočníci zneužívají citový nátlak. Vždy nejprve kontaktujte příbuzného na jeho známé číslo."
+  },
+  {
+    "id": 33,
+    "type": "sms",
+    "sender": "+420 720 891 002",
+    "subject": null,
+    "text": "Ministerstvo prace: Byla Vam schvalena mimoradna financni podpora ve vysi 6 000 Kc. Pozadostave o vyplaceni na portal mpsv-dávky.info",
+    "isPhishing": true,
+    "explanation": "Podvod (smishing). Státní orgány zasílají informace z domén .cz / gov.cz. Doména mpsv-dávky.info je podvržený web pro krádež bankovní identity."
+  },
+  {
+    "id": 34,
+    "type": "sms",
+    "sender": "+420 731 009 812",
+    "subject": null,
+    "text": "CEZ Prodej: Evidujeme u Vas nedoplatek za elektrinu ve vysi 480 Kc. Uhradte ihned, jinak dojde k odpojeni: https://cez-platba.top/uhrada",
+    "isPhishing": true,
+    "explanation": "Podvod (smishing). ČEZ neposílá výzvy k úhradě nedoplatků s hrozbou okamžitého odpojení z pochybných domén s koncovkou .top."
+  },
+  {
+    "id": 35,
+    "type": "sms",
+    "sender": "+420 604 772 110",
+    "subject": null,
+    "text": "Exekucni urad: Na Vas majetek byl vydan exekucni prikaz. Pro odvraceni zabaveni zaplatte blokovaci depozit 2 000 Kc na exekuce-vdf.online",
+    "isPhishing": true,
+    "explanation": "Podvod (smishing). Exekutorské úřady nezahajují exekuce přes SMS a nepožadují úhrady záloh na neznámých webech .online."
+  },
+  {
+    "id": 36,
+    "type": "sms",
+    "sender": "+420 775 119 023",
+    "subject": null,
+    "text": "Reditelstvi silnic: Registrujeme neuhrazene mytne za vas automobil. Uhradte pokutu 150 Kc do 24h na mytne-doplatek.site",
+    "isPhishing": true,
+    "explanation": "Podvod (smishing). Útočníci zneužívají falešné pokuty za mýtné. Odkaz vede na podvrženou stránku vytvořenou pro odchyt karet."
+  },
+  {
+    "id": 37,
+    "type": "sms",
+    "sender": "+420 603 998 127",
+    "subject": null,
+    "text": "KB Banka: Vas ucet byl docasně zablokovan. Pro odblokovani zadate vas autorizacni kod na moje-komercni-banka.info",
+    "isPhishing": true,
+    "explanation": "Podvod (smishing). SMS obsahuje nefunkční češtinu a falešný odkaz mimo oficiální web kb.cz."
+  },
+  {
+    "id": 38,
+    "type": "sms",
+    "sender": "+420 739 881 204",
+    "subject": null,
+    "text": "WhatsApp: Vas ucet bude deaktivovan. Pro potvrzení identity kliknete na odkaz: https://whatsapp-verify.tech/login",
+    "isPhishing": true,
+    "explanation": "Podvod (smishing). WhatsApp neposílá výzvy k ověření účtu přes SMS odkazy na domény .tech."
+  },
+  {
+    "id": 39,
+    "type": "sms",
+    "sender": "+420 721 004 918",
+    "subject": null,
+    "text": "VZP CR: Vyuctovani zdravotniho pojisteni vykazuje preplatek 3 200 Kc. Vyžádejte si penize na vratka-vzp.online",
+    "isPhishing": true,
+    "explanation": "Podvod (smishing). VZP vrací přeplatky automaticky na účet nebo složenkou, nikdy nepoužívá externí domény .online."
+  },
+  {
+    "id": 40,
+    "type": "sms",
+    "sender": "+420 774 302 911",
+    "subject": null,
+    "text": "Mestská policie: Neuhrazena pokuta za parkovani 500 Kc. Doplatte ihned bez spravniho rizeni: https://parkoviste-pokuta.cc/pay",
+    "isPhishing": true,
+    "explanation": "Podvod (smishing). Městská policie neposílá výzvy k úhradě pokut přes SMS s odkazy na pochybné zahraniční domény .cc."
+  },
+  {
+    "id": 41,
+    "type": "sms",
+    "sender": "+420 602 881 902",
+    "subject": null,
+    "text": "DPD Balik: Zasilku nelze doručit z duvodu nespravneho PSC. Aktualizujte PSC na balicek-zmena.xyz",
+    "isPhishing": true,
+    "explanation": "Podvod (smishing). Falešná SMS napodobující kurýrní službu doručující na pochybnou doménu .xyz."
+  },
+  {
+    "id": 42,
+    "type": "sms",
+    "sender": "+420 737 992 101",
+    "subject": null,
+    "text": "Financni Sprava: Byla Vam vyměřena vratka daně 2 400 Kc. Vyzvedněte si částku na financni-sprava-sms.com",
+    "isPhishing": true,
+    "explanation": "Podvod (smishing). Finanční správa neodesílá odkazy k přeplatkům SMS zprávami."
+  },
+  {
+    "id": 43,
+    "type": "sms",
+    "sender": "+420 723 118 409",
+    "subject": null,
+    "text": "CryptoAlert: Na vasem neaktivnim uctu evidujeme 0.45 BTC. Vyberte si prostredky do 48h na crypto-claim-cz.top",
+    "isPhishing": true,
+    "explanation": "Podvod (krypto smishing). Klasická návnada na fiktivní kryptoměnový zůstatek získávaný zaplacením 'výběrového poplatku'."
+  },
+  {
+    "id": 44,
+    "type": "sms",
+    "sender": "+420 778 001 922",
+    "subject": null,
+    "text": "VYHRA: Gratulujeme! Vas telefon byl vybrán jako vyherce iPhone 16 Pro. Zaplatte postovne 19 Kc na vyhra-mobil.site",
+    "isPhishing": true,
+    "explanation": "Podvod (smishing). Trik s výhrou mobilního telefonu za drobné poštovné vytvořený pro krádež údajů z karty."
+  },
+  {
+    "id": 45,
+    "type": "sms",
+    "sender": "+420 605 449 018",
+    "subject": null,
+    "text": "O2 CZ: Evidujeme neuhrazene vyuctovani 890 Kc. Zamezte odpojeni sluzeb platbou na o2-platby.online",
+    "isPhishing": true,
+    "explanation": "Podvod (smishing). O2 komunikuje výhradně z oficiálních kanálů a odkazuje na moje.o2.cz, nikoli o2-platby.online."
+  },
+  {
+    "id": 46,
+    "type": "sms",
+    "sender": "KB Banka",
+    "subject": null,
+    "text": "Jednorazovy autorizacni kod pro platbu kartou 1 250 Kc u obchodnika Datart: 492019. Kod nikomu nesdelujte!",
+    "isPhishing": false,
+    "explanation": "Legitimní SMS. Jednorázový autorizační kód zaslaný bankou na základě akce uživatele."
+  },
+  {
+    "id": 47,
+    "type": "sms",
+    "sender": "DPD CZ",
+    "subject": null,
+    "text": "Kuryr DPD Vam dnes bude dorucovat zasilku c. 89201921 v rozmezi 11:30-13:30. Zmenu terminu nebo adresy muzete provest na my.dpd.cz.",
+    "isPhishing": false,
+    "explanation": "Legitimní SMS. Standardní notifikace kurýrní služby odkazující na oficiální portál my.dpd.cz."
+  },
+  {
+    "id": 48,
+    "type": "sms",
+    "sender": "MUDr. Dvořák",
+    "subject": null,
+    "text": "Pripominame termin Vasi preventivni prohlidky zutra v 08:15 hod. V pripade omluvy volejte 412 371 111.",
+    "isPhishing": false,
+    "explanation": "Legitimní SMS. Běžná automatická připomínka lékařské prohlídky s telefonem do ordinace."
+  },
+  {
+    "id": 49,
+    "type": "sms",
+    "sender": "WhatsApp",
+    "subject": null,
+    "text": "Vás overovaci kod pro aplikaci WhatsApp je: 381-902. Kod nikomu nesdelujte.",
+    "isPhishing": false,
+    "explanation": "Legitimní SMS. Ověřovací bezpečnostní kód zaslaný aplikací WhatsApp při přihlašování."
+  },
+  {
+    "id": 50,
+    "type": "sms",
+    "sender": "Mesto VDF",
+    "subject": null,
+    "text": "Upozorneni mesta Varnsdorf: Zutra od 08:00 do 14:00 probehne blokove cisteni ulice Narodni. Prosime o vcasne premisteni vozidel.",
+    "isPhishing": false,
+    "explanation": "Legitimní SMS. Informativní hlášení městského rozhlasu / systému bez výzev k platbám."
+  },
+  {
+    "id": 51,
+    "type": "sms",
+    "sender": "Zasilkovna",
+    "subject": null,
+    "text": "Vasa zasilka z obchodu Alza.cz byla ulozena na Z-BOXu Varnsdorf, Plzenska. Kod pro vyzvednuti v aplikaci: 89104.",
+    "isPhishing": false,
+    "explanation": "Legitimní SMS notification z obchodu Zásilkovna bez jakýchkoliv odkazů na platbu."
+  },
+  {
+    "id": 52,
+    "type": "sms",
+    "sender": "CEZ Info",
+    "subject": null,
+    "text": "Vazeny zakazniku, dne 18.3. probehne v case 08:00-12:00 planovana odstavka elektriny v ulici Prazska. CEZ Distribuce",
+    "isPhishing": false,
+    "explanation": "Legitimní informativní SMS o odstávce energií od oficiálního distributora."
+  },
+  {
+    "id": 53,
+    "type": "sms",
+    "sender": "Ticketportal",
+    "subject": null,
+    "text": "Vase vstupenky na představení Divadla Varnsdorf byly vystaveny. Kód rezervace: TKT-9912. Více na ticketportal.cz",
+    "isPhishing": false,
+    "explanation": "Legitimní SMS s potvrzením nákupu vstupenek na oficiálním webu ticketportal.cz."
+  },
+  {
+    "id": 54,
+    "type": "sms",
+    "sender": "Kino VDF",
+    "subject": null,
+    "text": "Vase rezervace 2 listku na film Avatar v Kine Centrátek byla potvrzena. Vyzvednete 15 min pred predstavenim.",
+    "isPhishing": false,
+    "explanation": "Legitimní potvrdzující SMS kina neobsahující žádné platby ani podezřelé odkazy."
+  },
+  {
+    "id": 55,
+    "type": "sms",
+    "sender": "Air Bank",
+    "subject": null,
+    "text": "Kód pro přihlášení do Internetového bankovnictví: 819-023. Nikdy jej nesdělujte jiné osobě ani operátorovi.",
+    "isPhishing": false,
+    "explanation": "Legitimní bezpečnostní SMS s jednorázovým kódem od Air Bank."
+  },
+  {
+    "id": 56,
+    "type": "sms",
+    "sender": "Vodafone",
+    "subject": null,
+    "text": "Vitejte v Nemecku! Volani do ČR stojí 1.60 Kc/min, SMS 0.60 Kc. Data cerpate z domaciho tarifu. Stastnou cestu!",
+    "isPhishing": false,
+    "explanation": "Legitimní uvítací roamingová SMS od mobilního operátora."
+  },
+  {
+    "id": 57,
+    "type": "sms",
+    "sender": "PPL",
+    "subject": null,
+    "text": "Rodicum/Adresat: Dnes Vam budeme dorucovat balik c. 40918290. Kód pro prevzeti: 5519. PPL CZ",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva přepravní služby PPL s PIN kódem pro převzetí balíku."
+  },
+  {
+    "id": 58,
+    "type": "sms",
+    "sender": "Zubni Pece",
+    "subject": null,
+    "text": "Pripominame termin dentalni hygieny dne 22.03. v 14:00. V pripade potreby prehlaseni volejte ordinaci.",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva připomínající zubní hygienu."
+  },
+  {
+    "id": 59,
+    "type": "sms",
+    "sender": "Google",
+    "subject": null,
+    "text": "G-491029 je váš ověřovací kód Google.",
+    "isPhishing": false,
+    "explanation": "Standardní SMS s dvoufázovým ověřovacím kódem účtu Google."
+  },
+  {
+    "id": 60,
+    "type": "sms",
+    "sender": "Knihovna VDF",
+    "subject": null,
+    "text": "Vase rezervovana kniha 'Kybernetická bezpečnost' je pripravena k vyzvednuti. Lhuta pro odbér je 7 dni.",
+    "isPhishing": false,
+    "explanation": "Legitimní zpráva městské knihovny informující o připravené knize."
+  }
+]

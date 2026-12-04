@@ -1,62 +1,60 @@
-# PHR-Edugame
+# Phishing Hunter v2.0 - Dokumentace k projektu
 
-# Phishing Hunter – Kyberbezpečnostní trenažér
+Phishing Hunter v2.0 je webová vzdělávací aplikace určená pro nácvik rozpoznávání phishingových e-mailů a smishingových SMS zpráv. Aplikace využívá retro terminálovou estetiku pro vnější ovládací rozhraní a dynamické UI pro simulaci reálných e-mailových a SMS klientů.
 
-**Phishing Hunter** je interaktivní vzdělávací webová hra navržená v čistém HTML5, CSS3 a moderním JavaScriptu (ES6+). Hra pomáhá uživatelům rozvíjet kritické myšlení a schopnost rozpoznat podvodné e-maily (phishing) a podvodné SMS zprávy (smishing).
+## Struktura projektových souborů
 
----
+1. index.html - Hlavní kostra webové aplikace a struktura systémových obrazovek.
+2. style.css - Stylizace aplikace v estetice Windows Terminal / DOS konzole s tmavým pozadím, zeleným textem a ostrými rámečky.
+3. script.js - Herní logika, spravování stavů, asynchronní načítání dat a obsluha časovače.
+4. messages.json - Databáze 60 scénářů (30 e-mailů a 30 SMS zpráv).
+5. README.md - Tato dokumentace.
 
-## 🎯 Záměr a cíl hry
+## Vizuální zpracování a UI Mockupy
 
-V dnešní době tvoří sociální inženýrství přes 90 % všech kybernetických útoků. Útočníci neustále zdokonalují své techniky a napodobují vizuální styl známých institucí.
+Aplikace přísně odlišuje vnější ovládací prostředí od testovaných scénářů:
 
-**Cíl projektu:**
-- **Praktický nácvik:** Poskytnout hráčům realistické prostředí bez rizika pro otestování jejich reálných reakcí.
-- **Rozpoznání varovných signálů:** Naučit hráče automaticky identifikovat podezřelé domény, časový nátlak, nebezpečné dvojité přípony souborů a podvržené odkazy.
-- **Zvýšení povědomí o smishingu:** Ukázat, že SMS zprávy zneužívající identitu České pošty, bank nebo příbuzných ("Ahoj mami") představují stejně vážnou hrozbu jako e-maily.
+- Vnější trenažér: Využívá estetiku černé konzole (#000000 / #0d1117) s kontrastní zelenou barvou (#00ff66) a neproporcionálním písmem Courier New / Consolas.
+- E-mailové scénáře: Vykreslují se do rozhraní poštovního klienta Microsoft Outlook s kompletní hlavičkou, složkami a tělem zprávy.
+- SMS scénáře: Vykreslují se do rámečku mobilního telefonu se stavovou lištou a konverzační bublinou.
 
----
+## Databáze scénářů (messages.json)
 
-## 🎮 Herní koncept a zábavná forma
+Všechna data zpráv jsou oddělena od logiky aplikace a načítají se asynchronně přes rozhraní Fetch API.
 
-Phishing Hunter kombinuje principy edutainmentu s prvky gamifikace:
+Každý objekt obsahuje:
+- id: Unikátní identifikátor zprávy (1-60)
+- type: "email" nebo "sms"
+- sender: Odesílatel, adresa nebo telefonní číslo
+- subject: Předmět e-mailu (u SMS nastaveno na null)
+- text: Kompletní text zprávy
+- isPhishing: Hodnota true pro podvodné zprávy, false pro legitimní
+- explanation: Detailní bezpečnostní zdůvodnění s vyhodnocením varovných znaků
 
-1. **3 Herní módy v Hlavním menu:**
-   - ✉️ **Pouze E-maily:** Testování podvodných e-mailů v prostředí Microsoft Outlook.
-   - 💬 **Pouze SMS zprávy:** Testování smishingu v prostředí Smartphone mockupu.
-   - 🔀 **Kombinovaný mix:** Dynamické střídání Outlooku a Smartphonu podle typu zprávy.
+## Herní logika a bodovací systém
 
-2. **Dynamické UI Mockupy:**
-   - E-maily se zobrazují ve věrném rozhraní poštovního klienta (Outlook) včetně postranní lišty složek, detailu odesílatele a formátovaného těla zprávy.
-   - SMS zprávy se zobrazují v mockupu chytrého telefonu se stavovou lištou, konverzační bublinou a mobilním layoutem.
+1. Herní módy: 
+   - Kombinovaný mix (střídavý výběr e-mailů i SMS)
+   - Pouze E-maily (testování na Outlook UI)
+   - Pouze SMS zprávy (testování na Smartphone UI)
 
-3. **Časový tlak a dynamika:**
-   - Na každou zprávu má hráč **20 sekund**. Časový limit simuluje reálný stres, ve kterém lidé nejčastěji dělají chyby.
+2. Časový limit:
+   - Na každou zprávu je stanoven limit 20 sekund.
+   - Rychlost odpovědi generuje časový bonus k základním 100 bodům.
 
-4. **Bodování a Série (Combo Multiplier):**
-   - **Základní bodování:** 100 bodů za správné rozhodnutí.
-   - **Rychlostní bonus:** +5 bodů za každou ušetřenou sekundu.
-   - **Série v řadě:** Každá správná odpověď zvyšuje násobič skóre o +0.2 (až do maxima ×2.0).
+3. Série (Streak):
+   - Správné odpovědi za sebou zvyšují násobič skóre až na hodnotu x2.0.
 
-5. **Okamžitá vizuální zpětná vazba:**
-   - Po odpovědi se v zprávě **červeně zvýrazní podezřelé pasáže** a pod ní se zobrazí detailní bezpečnostní rozbor vysvětlující, proč se jedná (nebo nejedná) o podvod.
+4. Závěrečný protokol:
+   - Celková úspěšnost v procentech
+   - Zařazení hráče do bezpečnostní úrovně (1-4)
+   - Přehled přehlédnutých podvodů vs. planých poplachů
+   - Porovnání úspěšnosti na e-mailech a SMS zprávách
 
----
+## Pokyny pro spuštění
 
-## 📊 Metodika měření pokroku a vědomostí
+Protože skript využívá asynchronní požadavek fetch('messages.json'), je nutné spouštět aplikaci v prostředí webového serveru (nikoliv přímým poklepáním na soubor přes protokol file://).
 
-Hra provádí komplexní vyhodnocení na základě 20 náhodně vylosovaných scénářů z databáze 40 reálných případů:
-
-- **Procentuální úspěšnost (Znalostní úroveň):**
-  - 🥇 **90–100 % (Expert):** Vynikající postřeh, odolnost vůči pokročilým útokům.
-  - 🥈 **70–89 % (Pokročilý):** Dobré základy, občasné přehlédnutí detailu.
-  - 🥉 **50–69 % (Učeň):** Průměrný výkon, zranitelnost vůči nátlaku.
-  - ⚠️ **Pod 50 % (Začátečník):** Vysoké riziko naletění podvodníkům.
-
-- **Detailní metriky v závěrečném přehledu:**
-  - **Přehlédnuté podvody (Nejbezpečnější chyba):** Podvodná zpráva označená jako bezpečná.
-  - **Plané poplachy:** Legitimní zpráva označená jako podvod (přehnaná podezíravost).
-  - **Rozpad výkonu podle komunikace:** Samostatný ukazatel úspěšnosti pro E-maily vs. SMS zprávy.
-  - **Personalizovaná doporučení:** Hra analyzuje nejčastější typy chyb a generuje konkrétní bezpečnostní rady pro zlepšení.
-
----
+Lokální spuštění přes Python:
+```bash
+python -m http.server 8000
